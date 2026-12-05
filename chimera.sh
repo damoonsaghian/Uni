@@ -127,7 +127,7 @@ cat <<-'EOF' > "$new_root"/usr/local/bin/ushell-autostart
 #!/usr/bin/env sh
 mkdir -p /var/local/lib/ushell/autostart
 applications_id="$(basename "$1")"
-ln -s /usr/share/applications/"$application_id" /var/local/lib/ushell/autostart
+ln -s /usr/share/applications/"$application_id" /var/local/lib/ushell/autostart/"$application_id"
 EOF
 echo 'permit nopass nu cmd /usr/local/bin/ushell-autostart' > "$new_root"/etc/doas.d/ushell-autostart.conf
 
