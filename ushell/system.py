@@ -1,3 +1,4 @@
+from gi.repository import Gio as gio
 from gi.repository import Gtk as gtk
 from gi.repository import Adw as adw
 
@@ -339,15 +340,3 @@ def system_view() -> gtk.Widget:
 		maximum_size=960,
 		unit=adw.LengthUnit.SP
 	)
-
-# power saving:
-# rfkill wwan when wifi is connected; reenable it when wifi is disconnected
-# rfkill wifi and wwan, when lan is connected; reenable them when lan is disconnected
-# i think adjusting cpufreq gpu pcie nvme/sata/usb power for laptops, is the job of the hardware itself, not the OS
-# 	the config UI for that, can be provided by the bios
-# 	https://wiki.archlinux.org/title/Power_management
-# https://github.com/adi1090x/rofi
-# https://github.com/jorchube/monitorets
-# https://github.com/v81d/wattage
-# https://github.com/Steve-Tech/YAFI
-# https://github.com/Nokse22/inspector

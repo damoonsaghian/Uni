@@ -1,12 +1,22 @@
 from gi.repository import Gio as gio
 from gi.repository import Gtk as gtk
 
+from ..uni.menu import Menu
+
 current_app = "uni.Uni"
 previous_app = "uni.Uni"
 
 def swapp(app_id :str):
 	global current_app, previous_app
-	swaywrap_script = f'swaymsg workspace "{app_id}"; swaymsg [con_id=__focused__] focus || gtk4-launch "{app_id}"'
+	
+	swaywrap_script = f'''
+		swaymsg workspace "{app_id}";
+		swaymsg [con_id=__focused__] focus ||
+		f'bwrap --bind / / --bind /dev/null ~/.local/share/applications -- gtk4-launch "{app_id}"
+	'''
+	# note that this script only runs apps in /usr/share/applications or /usr/local/share/applications
+	# to run apps not installed by root user, create a sandboxed desktop file and put it in /usr/local/share/applications
+	# this is what upm does
 	
 	gio.Subprocess(argv=['sh', '-c', swaywrap_script])
 	previous_app = current_app
@@ -21,7 +31,7 @@ def swapp_view():
 	
 	# context buttons:
 	# close button (shortcut: delete)
-	# autostart button: gio.Subprocess(argv=['ushell-autostart', app_id])
+	# autostart button: put an empty file named $app_id.desktop in ~/.local/share/applications
 
 def setup_swapp(ushell :gtk.Application):
 	ushell.get_dbus_connection().signal_subscribe(
@@ -29,7 +39,14 @@ def setup_swapp(ushell :gtk.Application):
 		lambda: gio.Subprocess(argv=['swaymsg', f'workspace {previous_app}'])
 	)
 	
-	# for apps in ~/.config/autostart/
-	# swapp(app_id)
+	autostart_script='''
+		gio list ~/.config/autostart | while read file_name; do
+			app_id="$(echo "${file_name%.desktop}")"
+			swaymsg workspace "$app_id"
+			swaymsg [con_id=__focused__] focus ||
+			bwrap --bind / / --bind /dev/null ~/.local/share/applications -- gtk4-launch "{app_id}"
+		done
+	'''
+	gio.Subprocess(argv=['sh', '-c', autostart_script])
 	
 	swapp('uni.Uni')

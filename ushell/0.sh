@@ -9,7 +9,7 @@ script_dir="$(dirname "$(readlink -f "$0")")"
 umask 022
 
 export TZ="$HOME/.config/tz"
-export PATH="/usr/local/bin:/usr/bin:/$HOME/.local/bin"
+export PATH="/usr/local/bin:/usr/bin"
 export XDG_RUNTIME_DIR="/run/user/$(id -u)"
 export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
 rm -rf "$XDG_RUNTIME_DIR"
