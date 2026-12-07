@@ -1,5 +1,6 @@
 from gi.repository import Gio as gio
 from gi.repository import Gtk as gtk
+from gi.repository import Adw as adw
 
 from ..uni.menu import Menu
 
@@ -22,16 +23,22 @@ def swapp(app_id :str):
 	previous_app = current_app
 	current_app = app_id
 
-def swapp_view():
-	...
+def swapp_view(naview :adw.NavigationView) -> gtk.Widget:
+	menu = Menu()
 	# model is made from prompt, system, and application's desktop files
-	# the factory produces widgets that:
-	
-	# item activate: self.app.launch
+	# the factory produces items that when activated:
+	# , for prompt and system: naview.push_by_tag('prompt')
+	# , for apps call swapp(app_id)
 	
 	# context buttons:
 	# close button (shortcut: delete)
-	# autostart button: put an empty file named $app_id.desktop in ~/.local/share/applications
+	# autostart button: put an empty file named $app_id.desktop in ~/.config/autostart
+	return adw.Clamp(
+		child=menu,
+		orientation=gtk.Orientation.HORIZONTAL,
+		maximum_size=960,
+		unit=adw.LengthUnit.SP
+	)
 
 def setup_swapp(ushell :gtk.Application):
 	ushell.get_dbus_connection().signal_subscribe(

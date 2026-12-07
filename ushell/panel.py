@@ -141,39 +141,28 @@ def setup_panel(ushell :gtk.Application):
 	gls.set_respect_close(panel_window, True)
 	panel_window.present()
 	
-	# close panel when escape key is pressed
-	def on_key_pressed(_, keyval :int, _keycode, _state):
-		if keyval == gdk.KEY_Escape:
-			close_panel(ushell)
-	key_evctl = gtk.EventControllerKey()
-	key_evctl.connect('key_pressed', on_key_pressed)
-	panel_window.add_controller(key_evctl)
-	
 	naview = adw.NavigationView()
 	panel_window.set_child(naview)
 	naview.add(
-		gtk.NavigationPage(child=swapp_view(), tag='swapp', can_pop=False)
+		gtk.NavigationPage(child=swapp_view(naview), tag='swapp')
 	)
 	naview.add(
 		gtk.NavigationPage(child=prompt_view(), tag='prompt')
 	)
-	naview.add(
-		gtk.NavigationPage(child=system_view(), tag='system')
-	)
+	system_page = gtk.NavigationPage(child=system_view(naview), tag='system', title='system')
+	system_page.add_child(gtk.HeaderBar())
+	naview.add(system_page)
 	
 	setup_swapp(ushell)
 	
 	setup_lock(ushell, panel_window, naview)
 	
 	def toggle_panel():
-		# if swapp or lock page has focus, close panel
-		# otherwise open the panel and focus swapp page
-		panel_page :str = naview.get_visible_page().tag
-		if panel_page == 'swapp' or panel_page == 'lock':
+		if gls.set_layer(panel_window) == gls.Layer.OVERLAY:
 			close_panel(ushell)
 		else:
 			open_panel(ushell)
-			naview.set_visible_child_name('swapp')
+			naview.pop_to_tag('swapp')
 	
 	ushell.get_dbus_connection().signal_subscribe(
 		None, "ushell.Ushell", "PanelToggle", "/ushell/Ushell", None, gio.DBusSignalFlags.NONE,

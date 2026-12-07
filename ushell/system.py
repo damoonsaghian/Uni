@@ -325,7 +325,8 @@ def backup():
 	# 	the others contain the whole data
 	# if a device is removed, and the remaining ones can't hold at least two copies, show a warning
 
-def system_view() -> gtk.Widget:
+def system_view(naview :adw.NavigationView) -> gtk.Widget:
+	menu = Menu()
 	# session
 	# connections
 	# display
@@ -335,7 +336,7 @@ def system_view() -> gtk.Widget:
 	# backup (create, restore)
 	
 	return adw.Clamp(
-		child=,
+		child=menu,
 		orientation=gtk.Orientation.HORIZONTAL,
 		maximum_size=960,
 		unit=adw.LengthUnit.SP
