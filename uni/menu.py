@@ -3,9 +3,9 @@ from typing import Any
 
 from gi.repository import Gio as gio
 
-class Menu(gtk.ListView):
+class Menu(gtk.GridView):
 	def __init__(self, items :list[MenuItem]):
-		self.apps_list :List[SwayApp] = []
+		self.apps_list :list[SwayApp] = []
 		
 		# FlowBox containing apps
 		scrolled_window = gtk.ScrolledWindow()
@@ -45,6 +45,11 @@ class Menu(gtk.ListView):
 	# 	gio.Subprocess(argv=['swaymsg', 'exec ' + app_item.get_executable()])
 	
 	# notify:has-focus: select system
+	
+	# on pressing space/enter, or click/tap, activate
+	
+	# right click or press and hold:
+	# activate selection mode and show context buttons around item(s)
 	
 	def _list_apps(self):
     key = lambda x: x.get_filename().lower()
