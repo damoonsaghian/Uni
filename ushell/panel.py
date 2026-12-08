@@ -158,11 +158,11 @@ def setup_panel(ushell :gtk.Application):
 	setup_lock(ushell, panel_window, naview)
 	
 	def toggle_panel():
+		naview.pop_to_tag('swapp')
 		if gls.set_layer(panel_window) == gls.Layer.OVERLAY:
 			close_panel(ushell)
 		else:
 			open_panel(ushell)
-			naview.pop_to_tag('swapp')
 	
 	ushell.get_dbus_connection().signal_subscribe(
 		None, "ushell.Ushell", "PanelToggle", "/ushell/Ushell", None, gio.DBusSignalFlags.NONE,

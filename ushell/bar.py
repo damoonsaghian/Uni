@@ -272,7 +272,7 @@ def setup_bar(ushell :gtk.Application):
 	# click on bar to toggle the main panel
 	click_evctl = gtk.GestureClick(button=1, exclusive=True)  # exclusive: only pointer events
 	click_evctl.connect(
-		'pressed',
+		'released',
 		lambda *_: gio.Subprocess(argv=[
 			'dbus-send', '--dest=ushell.Ushell', '/ushell/Ushell', 'ushell.Ushell.PanelToggle'
 		])
