@@ -3,7 +3,7 @@ from typing import Any
 
 from gi.repository import Gio as gio
 
-class Menu(gtk.GridView):
+class Menu(gtk.Flowbox):
 	def __init__(self, items :list[MenuItem]):
 		self.apps_list :list[SwayApp] = []
 		

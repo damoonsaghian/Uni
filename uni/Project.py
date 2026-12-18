@@ -70,3 +70,4 @@ class ProjectView:
 		
 		self.centerView = Stack()
 		mainBox.append(centerView)
+		# dim unfocused center view

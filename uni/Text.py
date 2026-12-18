@@ -29,8 +29,24 @@
 
 # url links can have two parts: gnunet, web
 
+# search and dictionary
+
 # UPM URL (gnunet://fs/sks/$namespace/packages/$package_name): spm install <url>
 
 # show/hide a floating Terminal window for a command line/block (starting with ;)
+
+# ;jin ;py ;qal
+# notebook interface for Jina, Pyhton and Qalculate, which can be used as calculator, unit conversion, etc
+# https://github.com/heidefinnischen/cuneo
+# https://qalculate.github.io/
+
+# schedules:
+# show notifications beforehand
+# weather forcast
+# https://python-weather.readthedocs.io/en/latest/
+# https://gnome.pages.gitlab.gnome.org/libgweather/
+
+# exchange rates and currency data
+# https://frankfurter.dev/
 
 # text to speach
