@@ -45,7 +45,7 @@ chimera-bootstrap "$new_root" systemd-boot $ucode_pkg linux-stable base-full-ker
 	bluez networkmanager modemmanager iputils dnsmasq geoclue geocode-glib libgweather iio-sensor-proxy-meta \
 	base-full-session pipewire bash-completion less nano opendoas fwupd \
 	fonts-noto fonts-noto-emoji-ttf fonts-noto-sans-cjk fonts-source-code-pro-otf \
-	sway swayidle lisgd fcitx5 gtk4-layer-shell python-gobject \
+	sway swayidle lisgd xdg-desktop-portal-gnome fcitx5 gtk4-layer-shell python-gobject \
 	libadwaita gtksourceview libspelling libspiel gst-plugins-good gst-plugins-rs gst-libav vte-gtk4 \
 	poppler-glib-libs webkitgtk4 libtorrent-rasterbar-python gnome-console
 
@@ -118,10 +118,16 @@ printf "%0.s─" $(seq 1 $((COLUMNS - ${#PWD} - 3)) )
 printf "\e[0m"
 )\]\n'
 PS2=""
-PS0="\e[90m=>\e[0m\n"
+PS0="\e[90m─\e[0m\n"
 EOF
 
 echo 'permit nopass nu cmd /usr/bin/lisgd' > "$new_root"/etc/doas.d/lisgd.conf
+
+printf "[preferred]
+default=wlr;gnome;gtk
+# see bug #1126181
+org.freedesktop.impl.portal.Inhibit=none
+" > "$new_root"/usr/local/share/xdg-desktop-portal/sway-portals.conf
 
 script_dir="$(dirname "$(readlink -f "$0")")"
 

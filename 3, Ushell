@@ -8,13 +8,7 @@ applications can be selected by typing their name, or using the arrow keys
 press "space" or "enter" to open the selected application in its own workspace
 any extra windows opened by the application, will be shown in a modal floating window
 
-right after opening the main panel, or after reseting selection using "backspace",
-	press "space" to open the command prompt
-by typing special keywords in command prompt, you have instant access to various small but useful things like:
-	screenshot, calculator, unit conversion, timer, date at different timezones, weather, dictionary, etc
-
-right after opening the main panel, or after reseting selection using "backspace",
-	press "enter" to open system menu:
+the first item in the main panel is "system" where user can control:
 , session (lock, suspend, exit, reboot, poweroff)
 , connections
 , display
