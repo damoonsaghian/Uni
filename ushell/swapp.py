@@ -17,30 +17,12 @@ def swapp(app_id :str):
 	'''
 	# note that this script only runs apps in /usr/share/applications or /usr/local/share/applications
 	# to run apps not installed by root user, create a sandboxed desktop file and put it in /usr/local/share/applications
-	# this is what upm does
 	
 	gio.Subprocess(argv=['sh', '-c', swaywrap_script])
 	previous_app = current_app
 	current_app = app_id
 
-def swapp_view(naview :adw.NavigationView) -> gtk.Widget:
-	menu = Menu()
-	# model is made from prompt, system, and application's desktop files
-	# the factory produces items that when activated:
-	# , for prompt and system: naview.push_by_tag('prompt')
-	# , for apps call swapp(app_id)
-	
-	# context buttons:
-	# close button (shortcut: delete)
-	# autostart button: put an empty file named $app_id.desktop in ~/.config/autostart
-	return adw.Clamp(
-		child=menu,
-		orientation=gtk.Orientation.HORIZONTAL,
-		maximum_size=960,
-		unit=adw.LengthUnit.SP
-	)
-
-def setup_swapp(ushell :gtk.Application):
+def setup_swapp(ushell :gtk.Application, naview :adw.NavigationView):
 	ushell.get_dbus_connection().signal_subscribe(
 		None, "ushell.Ushell", "SwappPrevious", "/ushell/Ushell", None, gio.DBusSignalFlags.NONE,
 		lambda: gio.Subprocess(argv=['swaymsg', f'workspace {previous_app}'])
@@ -57,3 +39,17 @@ def setup_swapp(ushell :gtk.Application):
 	gio.Subprocess(argv=['sh', '-c', autostart_script])
 	
 	swapp('uni.Uni')
+	
+	menu = Menu()
+	# model is made from prompt, system, and application's desktop files
+	# the factory produces items that when activated:
+	# , for prompt and system: naview.push_by_tag('prompt')
+	# , for apps call swapp(app_id)
+	
+	# context buttons:
+	# close button (shortcut: delete)
+	# autostart button: put an empty file named $app_id.desktop in ~/.config/autostart
+	
+	naview.add(
+		gtk.NavigationPage(child=menu, tag='swapp')
+	)

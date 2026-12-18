@@ -5,15 +5,11 @@ from gi.repository import Adw as adw
 from ..uni.menu import Menu
 
 # each item has an icon, a name, and an action
-# the action can be a function (which will be calles)
+# the action can be a function (which will be called)
 # or another list model, which will be viewed in a new NavigationView
 
-class SysMenu(Menu):
-	def __init__(self, items: list[MenuItem], naveiw : gtk.NavigationView):
-		super().__init__(items)
-		self.naview = naview
-
-def session() -> gtk.Widget:
+def session():
+	...
 	# lock
 	# suspend: loginctl suspend
 	# exit: swaymsg exit
@@ -31,6 +27,7 @@ def session() -> gtk.Widget:
 	# https://systemd.io/INHIBITOR_LOCKS/
 
 def con_wifi():
+	...
 	# connect
 	# remove
 	
@@ -39,26 +36,26 @@ def con_wifi():
 	# answer =
 	
 	# connect
-		print('select a device:'
-		device_list="$(iwctl device list | tail --line=+5 | cut -c 7-)"
-		device="$(menu "$device_list" | { read -r first _; echo "$first"; })"
-		
-		iwctl station "$device" scan
-		echo 'select a network to connect:'
-		ssid_list="$(iwctl station "$device" get-networks | tail --line=+5 | cut -c 7-)"
-		ssid="$(menu "$ssid_list" | { read -r first _; echo "$first"; })"
-		iwctl station "$device" connect "$ssid"
+	#print('select a device:'
+	#device_list="$(iwctl device list | tail --line=+5 | cut -c 7-)"
+	#device="$(menu "$device_list" | { read -r first _; echo "$first"; })"
+	#
+	#iwctl station "$device" scan
+	#echo 'select a network to connect:'
+	#ssid_list="$(iwctl station "$device" get-networks | tail --line=+5 | cut -c 7-)"
+	#ssid="$(menu "$ssid_list" | { read -r first _; echo "$first"; })"
+	#iwctl station "$device" connect "$ssid"
 	
 	# remove
-		echo 'select a network to remove:'
-		ssid_list="$(iwctl known-networks list | tail --line=+5 | cut -c 7-)"
-		ssid="$(menu "$ssid_list" | { read -r first _; echo "$first"; })"
-		
-		echo "remove \"$ssid\"?"
-		answer="$(menu "no\nyes")"
-		[ "$answer" = yes ] || exit
-		
-		doas iwctl known-networks "$ssid" forget
+	#echo 'select a network to remove:'
+	#ssid_list="$(iwctl known-networks list | tail --line=+5 | cut -c 7-)"
+	#ssid="$(menu "$ssid_list" | { read -r first _; echo "$first"; })"
+	#
+	#echo "remove \"$ssid\"?"
+	#answer="$(menu "no\nyes")"
+	#[ "$answer" = yes ] || exit
+	#
+	#doas iwctl known-networks "$ssid" forget
 	
 	# WIFI using nmcli:
 	# ; nmcli dev wifi
@@ -74,12 +71,14 @@ def con_wifi():
 	# nmcli connection add wifi-p2p
 
 def con_cell():
+	...
 	# https://gitlab.freedesktop.org/mobile-broadband/ModemManager
 
 # use nmcli for bluetooth connection or:
 # https://wiki.alpinelinux.org/wiki/Bluetooth#Pairing_with_bluetoothctl
 def con_bluetooth():
-	local mode= device=
+	...
+	#local mode= device=
 	
 	# https://forum.endeavouros.com/t/how-to-script-bluetoothctl-commands/18225/10
 	# https://gist.github.com/RamonGilabert/046727b302b4d9fb0055
@@ -89,45 +88,47 @@ def con_bluetooth():
 	# https://ukbaz.github.io/howto/python_gio_1.html
 	# https://git.kernel.org/pub/scm/bluetooth/bluez.git/tree/doc/device-api.txt
 	
-	mode="$(menu "add\nremove")"
+	#mode="$(menu "add\nremove")"
 	
-	if [ "$mode" = remove ]; then
-		bluetoothctl scan on &
-		sleep 3
-		echo "select a device:"
-		device_list="$(bluetoothctl devices)"
-		device="$(menu "$device_list" | { read -r _first mac_address; echo "$mac_address"; })"
-		
-		if bluetoothctl --agent -- pair "$device"; then
-			bluetoothctl trust "$device"
-			bluetoothctl connect "$device"
-		else
-			bluetoothctl untrust "$device"
-		fi
-	fi
+	#if [ "$mode" = remove ]; then
+	#	bluetoothctl scan on &
+	#	sleep 3
+	#	echo "select a device:"
+	#	device_list="$(bluetoothctl devices)"
+	#	device="$(menu "$device_list" | { read -r _first mac_address; echo "$mac_address"; })"
+	#	
+	#	if bluetoothctl --agent -- pair "$device"; then
+	#		bluetoothctl trust "$device"
+	#		bluetoothctl connect "$device"
+	#	else
+	#		bluetoothctl untrust "$device"
+	#	fi
+	#fi
 	
-	if [ "$mode" = remove ]; then
-		echo "select a device:"
-		device_list="$(bluetoothctl devices)"
-		device="$(menu "$device_list" | { read -r _first mac_address; echo "$mac_address"; })"
-		doas bluetoothctl disconnect "$device"
-		doas bluetoothctl untrust "$device"
-	fi
+	#if [ "$mode" = remove ]; then
+	#	echo "select a device:"
+	#	device_list="$(bluetoothctl devices)"
+	#	device="$(menu "$device_list" | { read -r _first mac_address; echo "$mac_address"; })"
+	#	doas bluetoothctl disconnect "$device"
+	#	doas bluetoothctl untrust "$device"
+	#fi
 
 def con_radio_devices():
+	...
 	# wifi, cellular, bluetooth, gps
-	local lines= device= action=
+	#local lines= device= action=
 	
-	lines="$(rfkill -n -o "TYPE,SOFT,HARD")"
-	lines="$(printf "all\n%s" "$lines")"
-	echo 'select a radio device:'
-	device="$(menu "$lines" | cut -d " " -f1)"
+	#lines="$(rfkill -n -o "TYPE,SOFT,HARD")"
+	#lines="$(printf "all\n%s" "$lines")"
+	#echo 'select a radio device:'
+	#device="$(menu "$lines" | cut -d " " -f1)"
 
-	action="$(menu "block\nunblock")"
-	doas rfkill "$action" "$device"
+	#action="$(menu "block\nunblock")"
+	#doas rfkill "$action" "$device"
 }
 
 def con_router():
+	...
 	# https://wiki.archlinux.org/title/Router
 	# https://developers.redhat.com/blog/2018/10/22/introduction-to-linux-interfaces-for-virtual-networking#veth
 	
@@ -164,11 +165,13 @@ def con_router():
 	# https://man.archlinux.org/man/core/systemd/systemd.netdev.5.en
 
 def con_vpn():
+	...
 	# VPN
 	# https://fedoramagazine.org/systemd-resolved-introduction-to-split-dns/
 	# https://blogs.gnome.org/mcatanzaro/2020/12/17/understanding-systemd-resolved-split-dns-and-vpn-configuration/
 
-def connections() -> gtk.Widget:
+def connections():
+	...
 	# https://networkmanager.dev/docs/
 	# https://networkmanager.dev/docs/api/latest/nmcli.html
 	# https://wiki.archlinux.org/index.php/NetworkManager
@@ -183,61 +186,61 @@ def connections() -> gtk.Widget:
 	# vpn
 
 def display():
+	...
+	# screenshot/screenrecord
+	# when panel is opened, make a mark; the video will be trimed to the last mark, when recording is finished
+	# grim -o "$$HOME/.cache/screen.png" | wl-copy --type text/uri-list "file://$$HOME/.cache/screen.png"
+	
 	# brightness auto/manual
 	# https://github.com/FedeDP/Clight
 	
 	# scale
 
 def timezone():
+	...
 	# "$HOME"/.config/tz
 	
-	local tzdata_path="$script_dir"/tzdata
-	# when codev-util is not installed using its SPMbuild.sh script:
-	[ -d "$tzdata_path" ] || tzdata_path=/usr/share/zoneinfo/right
+	# show date beside each timezone
 	
-	if [ "$1" = set ]; then
-		tz="$2"
-		ln -s -f "$tzdata_path/$tz" "$HOME/.config/tz"
-	elif [ "$1" = continents ]; then
-		ls -1 -d "$tzdata_path"/*/ | cut -d / -f5
-	elif [ "$1" = cities ]; then
-		ls -1 "$tzdata_path/$2"/* | cut -d / -f6
-		echo "usage:"
-		echo "	tz set <offset|city/continent>"
-		echo "	tz continents"
-		echo "	tz cities <continent>"
-	fi
+	#local tzdata_path="$script_dir"/tzdata
+	## when codev-util is not installed using its SPMbuild.sh script:
+	#[ -d "$tzdata_path" ] || tzdata_path=/usr/share/zoneinfo/right
+	#
+	#if [ "$1" = set ]; then
+	#	tz="$2"
+	#	ln -s -f "$tzdata_path/$tz" "$HOME/.config/tz"
+	#elif [ "$1" = continents ]; then
+	#	ls -1 -d "$tzdata_path"/*/ | cut -d / -f5
+	#elif [ "$1" = cities ]; then
+	#	ls -1 "$tzdata_path/$2"/* | cut -d / -f6
+	#	echo "usage:"
+	#	echo "	tz set <offset|city/continent>"
+	#	echo "	tz continents"
+	#	echo "	tz cities <continent>"
+	#fi
 	
-	# if there is a modem
-	if []; then
-		# https://www.freedesktop.org/software/ModemManager/doc/latest/ModemManager/gdbus-org.freedesktop.ModemManager1.Modem.Time.html
-		# https://lazka.github.io/pgi-docs/ModemManager-1.0/classes/NetworkTimezone.html
-		net_tz_offset=
-		net_tz="$(tz "$offset")"
-	else
-		net_tz="$(curl --silent 'http://ip-api.com/line/?fields=timezone')"
-	fi
-	
-	net_tz_continent="$(echo "$net_tz" | cut -d / -f1)"
-	net_tz_city="$(echo "$net_tz" | cut -d / -f2)"
+	#net_tz_continent="$(echo "$net_tz" | cut -d / -f1)"
+	#net_tz_city="$(echo "$net_tz" | cut -d / -f2)"
 	
 	# show the list produced by "tz continents"; select $tz_net_continent as default
-	continet=
+	#continet=
 	# show the list produced by "tz city $continent"; select $net_tz_city as default
-	city=
-	tz set "$continent/$city"
+	#city=
+	#tz set "$continent/$city"
 
 def password():
+	...
 	# user password, root password, root encryption password
 	# use "sudo passwd home", because we do not want to use PAM support of passwd
 
 def packages():
-	mode="$(menu "upgrade\nremove\ninstall UPM Linux")"
+	...
+	#mode="$(menu "upgrade\nremove\ninstall UPM Linux")"
 	
 	# doas upm
 	
 	# make installer
-	[ -z "$ARCH" ] && ARCH="$(uname --machine)"
+	#[ -z "$ARCH" ] && ARCH="$(uname --machine)"
 	# bsdtar -C "$target_dir" -xf "$iso_file_path"
 	# printf "g\nn\n1\n\n\nt\nuefi\nw\nq\n" | sudo fdisk -w always /dev/sdX
 	# sudo mkfs.vfat -F 32 "/dev/sdX1"
@@ -260,16 +263,16 @@ def packages():
 	
 	# add section: some suggested apps
 	
-	[ "$mode" = remove ] && {
-		package_name_list="$(spm list)"
-		package_name="$(menu "$package_name_list" | { read -r first _rest; echo "$first"; })"
-		printf "remove \"$package_name\"?"
-		answer="$(menu "no\nyes")"
-		[ "$answer" = yes ] || exit
-	}
-	spm "$mode" "$package_name" "$package_name"
-	
-	[ "$mode" = "install SPM Linux" ] && # if not already running, create a gtkvte and run: spm spmlinux
+	#[ "$mode" = remove ] && {
+	#	package_name_list="$(spm list)"
+	#	package_name="$(menu "$package_name_list" | { read -r first _rest; echo "$first"; })"
+	#	printf "remove \"$package_name\"?"
+	#	answer="$(menu "no\nyes")"
+	#	[ "$answer" = yes ] || exit
+	#}
+	#spm "$mode" "$package_name" "$package_name"
+	#
+	#[ "$mode" = "install SPM Linux" ] && # if not already running, create a gtkvte and run: spm spmlinux
 	
 	# boot'firmware updates need special care
 	# unless there is a read'only backup, firmware update is not a good idea
@@ -283,18 +286,19 @@ def packages():
 	# 	fwupdmgr refresh -y >/dev/null 2>&1 &&
 	# 	fwupdmgr get-updates -y >/dev/null 2>&1 &&
 	# 	touch /tmp/fwupdmgr-status
-	if [ -f /tmp/fwupdmgr-status ] || {
-		fwupdmgr refresh -y >/dev/null 2>&1 &&
-		fwupdmgr get-updates -y >/dev/null 2>&1
-	}; then
-		echo "firmware updates are available"
-		echo "flashing firmware updates can break the system if interupted"
-		echo "apply firmware updates anyway? (y/N) "
-		read -r ans
-		[ "$ans" = y ] && fwupdmgr update
-	fi
+	#if [ -f /tmp/fwupdmgr-status ] || {
+	#	fwupdmgr refresh -y >/dev/null 2>&1 &&
+	#	fwupdmgr get-updates -y >/dev/null 2>&1
+	#}; then
+	#	echo "firmware updates are available"
+	#	echo "flashing firmware updates can break the system if interupted"
+	#	echo "apply firmware updates anyway? (y/N) "
+	#	read -r ans
+	#	[ "$ans" = y ] && fwupdmgr update
+	#fi
 
 def backup():
+	...
 	# home dir backup is done on a LUKS encrypted BTRFS formated device
 	# use the luks header of root device
 	# luksHeaderBackup <device> --header-backup-file <file>
@@ -325,7 +329,7 @@ def backup():
 	# 	the others contain the whole data
 	# if a device is removed, and the remaining ones can't hold at least two copies, show a warning
 
-def system_view(naview :adw.NavigationView) -> gtk.Widget:
+def setup_system(naview :adw.NavigationView):
 	menu = Menu()
 	# session
 	# connections
@@ -335,9 +339,6 @@ def system_view(naview :adw.NavigationView) -> gtk.Widget:
 	# packages (install, remove, update, create an installation media)
 	# backup (create, restore)
 	
-	return adw.Clamp(
-		child=menu,
-		orientation=gtk.Orientation.HORIZONTAL,
-		maximum_size=960,
-		unit=adw.LengthUnit.SP
-	)
+	system_page = gtk.NavigationPage(child=menu, tag='system', title='system')
+	system_page.add_child(gtk.HeaderBar())
+	naview.add(system_page)

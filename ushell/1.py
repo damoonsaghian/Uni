@@ -13,7 +13,7 @@ from .bar import setup_bar
 from .displays import setup_displays
 from .floater import setup_floater
 from .idle_manager import setup_idle_manager
-from .osk import setup_osk
+from .touchkey import setup_touchkey
 from .panel import setup_panel
 from .voicekey import setup_voicekey
 
@@ -22,7 +22,7 @@ def on_startup(ushell :gtk.Application):
 	setup_displays(ushell)
 	setup_floater(ushell)
 	setup_idle_manager(ushell)
-	setup_osk(ushell)
+	setup_touchkey(ushell)
 	setup_panel(ushell)
 	setup_voicekey(ushell)
 

@@ -1,14 +1,15 @@
 from gi.repository import GLib as glib
+from gi.repository import GObject as gobj
 from gi.repository import Gio as gio
 from gi.repository import Gdk as gdk
 from gi.repository import Gtk as gtk
 from gi.repository import Adw as adw
 from gi.repository import Gtk4LayerShell as gls
 
-from .prompt import prompt_view
-from .system import system_view
-from .swapp import swapp_view, setup_swapp
-from ..uni.menu import Menu
+from .notifications import notifications_list
+from .status import status_list
+from .swapp import setup_swapp
+from .system import setup_system
 
 def close_panel(ushell :gtk.Application):
 	for window in ushell.get_windows():
@@ -26,9 +27,9 @@ def setup_lock(ushell :gtk.Application, panel_window :gtk.Window, naview :gtk.Na
 	naview.add(passwd_page)
 	
 	def display_off():
-		gio.Subprocess(argv=["swaymsg",	"output - power off"])
+		gio.Subprocess(argv=["swaymsg",	"output - power off; bindsym space nop"])
 	def display_on():
-		gio.Subprocess(argv=["swaymsg",	"output - power on"])
+		gio.Subprocess(argv=["swaymsg",	"output - power on; unbindsym space"])
 	
 	# passwd_page has a 20 sec idle timeout that will turn off the screen
 	# upon a key/button press, or if passwd_page loses focus, turn on the screen
@@ -141,21 +142,35 @@ def setup_panel(ushell :gtk.Application):
 	gls.set_respect_close(panel_window, True)
 	panel_window.present()
 	
-	naview = adw.NavigationView()
-	panel_window.set_child(naview)
-	naview.add(
-		gtk.NavigationPage(child=swapp_view(naview), tag='swapp')
-	)
-	naview.add(
-		gtk.NavigationPage(child=prompt_view(), tag='prompt')
-	)
-	system_page = gtk.NavigationPage(child=system_view(naview), tag='system', title='system')
-	system_page.add_child(gtk.HeaderBar())
-	naview.add(system_page)
+	#todo: swipe up from bottom edge: close_panel(ushell)
 	
-	setup_swapp(ushell)
+	split_view1 = adw.OverlaySplitView(
+		enable_show_gesture=True,
+		sidebar=notifications_list(),
+		sidebar_width_fraction=0.2
+	)
+	split_view2 = adw.OverlaySplitView(
+		content=split_view1,
+		enable_show_gesture=True,
+		sidebar=status_list(),
+		sidebar_position=gtk.PackType.END,
+		sidebar_width_fraction=0.2
+	)
+	breakpoint = adw.Breakpont.new(adw.BreakpointCondition.parse('max_width: 400sp'))
+	breakpoint.add_setter(split_view1, 'collapsed', gobj.Value(py_value=True))
+	breakpoint.add_setter(split_view2, 'collapsed', gobj.Value(py_value=True))
+	breakpoint_bin = adw.BreakpointBin(child=split_view2)
+	breakpoint_bin.add_breakpoint(breakpoint)
+	panel_window.set_child(breakpoint_bin)
+	
+	naview = adw.NavigationView()
+	split_view1.set_content(naview)
 	
 	setup_lock(ushell, panel_window, naview)
+	
+	setup_swapp(ushell, naview)
+	
+	setup_system(naview)
 	
 	def toggle_panel():
 		naview.pop_to_tag('swapp')
@@ -167,4 +182,32 @@ def setup_panel(ushell :gtk.Application):
 	ushell.get_dbus_connection().signal_subscribe(
 		None, "ushell.Ushell", "PanelToggle", "/ushell/Ushell", None, gio.DBusSignalFlags.NONE,
 		toggle_panel
+	)
+	
+	def toggle_notifications_sidebar():
+		if gls.set_layer(panel_window) != gls.Layer.OVERLAY:
+			open_panel(ushell)
+		if not split_view1.props.collapsed: return
+		if split_view1.props.show_sidebar:
+			split_view1.props.show_sidebar = False
+		else:
+			split_view1.props.show_sidebar = True
+			split_view2.props.show_sidebar = False
+	ushell.get_dbus_connection().signal_subscribe(
+		None, "ushell.Ushell", "PanelToggleNotifications", "/ushell/Ushell", None, gio.DBusSignalFlags.NONE,
+		toggle_notifications_sidebar
+	)
+	
+	def toggle_system_sidebar():
+		if gls.set_layer(panel_window) != gls.Layer.OVERLAY:
+			open_panel(ushell)
+		if not split_view2.props.collapsed: return
+		if split_view2.props.show_sidebar:
+			split_view2.props.show_sidebar = False
+		else:
+			split_view2.props.show_sidebar = True
+			split_view1.props.show_sidebar = False
+	ushell.get_dbus_connection().signal_subscribe(
+		None, "ushell.Ushell", "PanelToggleSystem", "/ushell/Ushell", None, gio.DBusSignalFlags.NONE,
+		toggle_system_sidebar
 	)
