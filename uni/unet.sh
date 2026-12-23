@@ -20,6 +20,13 @@
 # https://docs.gnunet.org/latest/users/configuration.html#limitations-and-known-bugs
 # https://docs.gnunet.org/latest/users/subsystems.html#transport-ng-next-generation-transport-management
 # https://en.wikipedia.org/wiki/Long-range_Wi-Fi
+#
+# intresting fact: gnunet uses UDP to discover peers on local net
+# https://docs.gnunet.org/latest/users/configuration.html#limitations-and-known-bugs
+# https://docs.gnunet.org/latest/users/subsystems.html#transport-ng-next-generation-transport-management
+# https://en.wikipedia.org/wiki/Long-range_Wi-Fi
+# it will be good if GNUnet replaces libsodium and gcrypt with nettle
+# and even add NTRU on top, for more security (like in openssh)
 
 # LoRa communicator for emergency communications (when normal network infrastructure is down)
 # https://en.wikipedia.org/wiki/LoRa
