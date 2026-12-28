@@ -25,3 +25,5 @@ NoDisplay=true
 ' > /usr/share/applications/uni.UniLock.desktop
 
 # unet and usm executables
+
+# doas rule for usm
